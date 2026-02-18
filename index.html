@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK 2 Lesson 2 - Dilfuza Kāng lǎo shī</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Noto Sans', 'Noto Sans SC', sans-serif; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* 3D Flip Animation */
+        .card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-emerald-50/50 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-emerald-700 text-white p-6 shadow-lg">
+        <div class="max-w-4xl mx-auto w-full text-center md:text-left">
+            <h1 class="text-2xl md:text-3xl font-bold flex items-center justify-center md:justify-start gap-3">
+                <i data-lucide="book-open" class="w-8 h-8"></i>
+                HSK 2 - 2-Dars
+            </h1>
+            <p class="text-emerald-100 mt-1 font-medium text-lg">我每天六点起床 | Har kuni soat 6 da o'rnimdan turaman</p>
+            <p class="text-emerald-200 text-sm mt-2 italic font-light">Dilfuza Kāng lǎo shī bilan xitoy tilini o'rganmiz</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="flex bg-white border-b overflow-x-auto sticky top-0 z-20 shadow-sm scrollbar-hide">
+        <div class="max-w-4xl mx-auto w-full flex" id="tab-container">
+            <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn flex items-center gap-2 px-5 py-4 text-xs md:text-sm font-bold transition-all border-b-4 border-emerald-600 text-emerald-600 bg-emerald-50 whitespace-nowrap">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Leksika
+            </button>
+            <button onclick="switchTab('vtest')" id="tab-vtest" class="tab-btn flex items-center gap-2 px-5 py-4 text-xs md:text-sm font-bold transition-all border-b-4 border-transparent text-gray-400 hover:text-emerald-400 whitespace-nowrap">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i> Söz testi
+            </button>
+            <button onclick="switchTab('dialogue')" id="tab-dialogue" class="tab-btn flex items-center gap-2 px-5 py-4 text-xs md:text-sm font-bold transition-all border-b-4 border-transparent text-gray-400 hover:text-emerald-400 whitespace-nowrap">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Dialoglar
+            </button>
+            <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn flex items-center gap-2 px-5 py-4 text-xs md:text-sm font-bold transition-all border-b-4 border-transparent text-gray-400 hover:text-emerald-400 whitespace-nowrap">
+                <i data-lucide="brain" class="w-4 h-4"></i> Grammatika
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex items-center gap-2 px-5 py-4 text-xs md:text-sm font-bold transition-all border-b-4 border-transparent text-gray-400 hover:text-emerald-400 whitespace-nowrap">
+                <i data-lucide="check-circle" class="w-4 h-4"></i> Imtihon
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="app-content" class="flex-1 p-4 md:p-8 max-w-4xl mx-auto w-full">
+        <!-- Content injected via JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="p-8 bg-white border-t border-emerald-100 text-center text-xs text-gray-400 mt-auto">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <p class="font-bold text-emerald-700 text-sm uppercase tracking-widest">HSK 2 Standard Course - Lesson 2</p>
+            <p>© 2026 Dilfuza Kāng lǎo shī (telegram@diffila)</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data ---
+        const lessonData = {
+            vocabulary: [
+                { word: "生病", pinyin: "shēng bìng", uz: "kasal bo'lmoq", en: "to fall ill", ru: "болеть", type: "fe'l" },
+                { word: "每", pinyin: "měi", uz: "har", en: "every", ru: "каждый", type: "olm" },
+                { word: "早上", pinyin: "zǎoshang", uz: "ertalab", en: "morning", ru: "утро", type: "ot" },
+                { word: "跑步", pinyin: "pǎo bù", uz: "yugurmoq", en: "to jog/run", ru: "бегать", type: "fe'l" },
+                { word: "起床", pinyin: "qǐ chuáng", uz: "o'rnidan turmoq", en: "to get up", ru: "вставать", type: "fe'l" },
+                { word: "药", pinyin: "yào", uz: "dori", en: "medicine", ru: "лекарство", type: "ot" },
+                { word: "身体", pinyin: "shēntǐ", uz: "sog'liq / tana", en: "body / health", ru: "тело / здоровье", type: "ot" },
+                { word: "出院", pinyin: "chū yuàn", uz: "kasalxonadan chiqmoq", en: "to leave hospital", ru: "выписываться", type: "fe'l" },
+                { word: "高", pinyin: "gāo", uz: "baland", en: "tall / high", ru: "высокий", type: "sif" },
+                { word: "米", pinyin: "mǐ", uz: "metr", en: "meter", ru: "метр", type: "his.s" },
+                { word: "知道", pinyin: "zhīdào", uz: "bilmoq", en: "to know", ru: "знать", type: "fe'l" },
+                { word: "休息", pinyin: "xiūxi", uz: "dam olmoq", en: "to rest", ru: "отдыхать", type: "fe'l" },
+                { word: "忙", pinyin: "máng", uz: "band", en: "busy", ru: "занятой", type: "sif" },
+                { word: "时间", pinyin: "shíjiān", uz: "vaqt", en: "time", ru: "время", type: "ot" }
+            ],
+            dialogues: [
+                {
+                    title: "1. 在运动场 (Sport maydonida)",
+                    lines: [
+                        { role: "A", zh: "你很少生病，是不是喜欢运动？", py: "Nǐ hěn shǎo shēng bìng, shì bu shì xǐhuan yùndòng?", uz: "Sen juda kam kasal bo'lasan, sport bilan shug'ullanishni yaxshi ko'rasanmi?", en: "You rarely get sick, do you like sports?", ru: "Ты редко болеешь, тебе нравится заниматься спортом?" },
+                        { role: "B", zh: "是啊，我每天早上都要出去跑步。", py: "Shì a, wǒ měi tiān zǎoshang dōu yào chūqu pǎo bù.", uz: "Ha, har kuni ertalab yugurishga chiqaman.", en: "Yes, I go out for a run every morning.", ru: "Да, я каждое утро выхожу на пробежку." },
+                        { role: "A", zh: "你每天几点起床？", py: "Nǐ mĕi tiān jǐ diǎn qǐ chuáng?", uz: "Har kuni soat nechada turasan?", en: "What time do you get up every day?", ru: "Во сколько ты встаешь каждый день?" },
+                        { role: "B", zh: "我每天六点起床。", py: "Wǒ měi tiān liù diǎn qǐ chuáng.", uz: "Men har kuni soat 6 da o'rnimdan turaman.", en: "I get up at six every day.", ru: "Я встаю в шесть каждый день." }
+                    ]
+                },
+                {
+                    title: "2. 在医院 (Kasalxonada)",
+                    lines: [
+                        { role: "A", zh: "吃药了吗？现在身体怎么样？", py: "Chī yào le ma? Xiànzài shēntǐ zěnmeyàng?", uz: "Dori ichdingizmi? Hozir ahvolingiz qanday?", en: "Did you take your medicine? How are you feeling now?", ru: "Ты выпил лекарство? Как ты себя чувствуешь сейчас?" },
+                        { role: "B", zh: "吃了。现在好多了。", py: "Chī le. Xiànzài hǎo duō le.", uz: "Ichdim. Hozir ancha yaxshi.", en: "Yes. Much better now.", ru: "Да. Сейчас намного лучше." },
+                        { role: "A", zh: "什么时候能出院？", py: "Shénme shíhou néng chū yuàn?", uz: "Kasalxonadan qachon chiqasiz?", en: "When can you be discharged from the hospital?", ru: "Когда тебя выпишут из больницы?" },
+                        { role: "B", zh: "医生说下个星期。", py: "Yīshēng shuō xià ge xīngqī.", uz: "Shifokor aytishicha, keyingi haftada.", en: "The doctor said next week.", ru: "Врач сказал, на следующей неделе." }
+                    ]
+                }
+            ],
+            grammar: [
+                {
+                    title: "是不是 (Shundaymi?)",
+                    descUz: "Aniq taxminni tasdiqlash uchun ishlatiladi.",
+                    descRu: "Используется для подтверждения предположения, в котором говорящий почти уверен.",
+                    examples: [
+                        { zh: "你很少生病，是不是喜欢运动？", uz: "Kasal bo'lmayapsan, sportni yaxshi ko'rasan, shundaymi?", ru: "Ты редко болеешь, наверное, любишь спорт?" },
+                        { zh: "是不是明天爸爸休息？", uz: "Ertaga dadam dam oladilarmi?", ru: "Папа ведь завтра отдыхает, верно?" }
+                    ]
+                }
+            ],
+            quizQuestions: [
+                { q: "\"生病\" (shēng bìng) so'zining ma'nosi nima?", options: ["Sog'lom bo'lmoq", "Kasal bo'lmoq", "Dam olmoq", "Dori ichmoq"], correct: 1, hint: "\"Shēng bìng\" - bu sog'liq yomonlashganda ishlatiladigan fe'l (kasal bo'lish)." },
+                { q: "\"Men har kuni soat 6 da o'rnimdan turaman\" gapining xitoycha tarjimasi qaysi?", options: ["我每天六点起床。", "我每天六点睡觉。", "我每天六点跑步。", "我每天六点去学校。"], correct: 0, hint: "\"O'rnidan turish\" xitoy tilida \"qǐ chuáng\" deb aytiladi." },
+                { q: "Jumlani to'ldiring: 你很少生病，_____ 喜欢运动？", options: ["为什么", "是不是", "什么", "几点"], correct: 1, hint: "Taxminni tasdiqlash uchun \"...shundaymi?\" ma'nosidagi strukturani ishlating." },
+                { q: "\"Dovudning bo'yi qancha?\" savoli xitoy tilida qanday bo'ladi?", options: ["大卫今年多大？", "大卫今年多高？", "大卫什么时候出院？", "大卫多高了？"], correct: 1, hint: "Bo'y balandligini so'rash uchun \"duō gāo\" (qanchalik baland) ishlatiladi." },
+                { q: "Jumlani to'ldiring: 我 _____ 早上都要出去跑步。", options: ["多", "忙", "每天", "很少"], correct: 2, hint: "\"Har kuni\" ma'nosini beruvchi so'zni tanlang." }
+            ]
+        };
+
+        // --- State Management ---
+        let currentTab = 'vocab';
+        let vocabIdx = 0;
+        let isFlipped = false;
+        let vTestIdx = 0;
+        let showVTestAnswer = false;
+        let vTestScore = 0;
+        let quizIdx = 0;
+        let quizScore = 0;
+        let quizFeedback = null; // { isCorrect: bool, selectedIdx: int }
+
+        // --- Speech ---
+        function speak(text) {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-CN';
+            utterance.rate = 0.8;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // --- Rendering ---
+        function switchTab(id) {
+            currentTab = id;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-emerald-600', 'text-emerald-600', 'bg-emerald-50');
+                btn.classList.add('border-transparent', 'text-gray-400');
+            });
+            document.getElementById('tab-' + id).classList.add('border-emerald-600', 'text-emerald-600', 'bg-emerald-50');
+            render();
+        }
+
+        function render() {
+            const container = document.getElementById('app-content');
+            container.innerHTML = '';
+
+            if (currentTab === 'vocab') {
+                const item = lessonData.vocabulary[vocabIdx];
+                container.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <div class="perspective-1000 w-full max-w-sm h-96 mb-8 ${isFlipped ? 'card-flipped' : ''}" id="flashcard">
+                            <div class="card-inner relative w-full h-full transform-style-3d cursor-pointer" onclick="toggleFlip()">
+                                <!-- Front -->
+                                <div class="absolute inset-0 bg-white rounded-3xl shadow-xl flex flex-col items-center justify-center p-8 border-2 border-emerald-100 backface-hidden">
+                                    <span class="text-7xl font-bold text-emerald-600 mb-6 text-center select-none tracking-tighter">${item.word}</span>
+                                    <button onclick="event.stopPropagation(); speak('${item.word}')" class="p-3 bg-emerald-50 text-emerald-600 rounded-full hover:bg-emerald-100 transition-colors">
+                                        <i data-lucide="volume-2"></i>
+                                    </button>
+                                    <p class="mt-8 text-xs text-gray-400 animate-bounce italic">Tarjimasini ko'rish uchun bosing...</p>
+                                </div>
+                                <!-- Back -->
+                                <div class="absolute inset-0 bg-emerald-600 rounded-3xl shadow-xl flex flex-col items-center justify-center p-6 text-white backface-hidden rotate-y-180">
+                                    <div class="text-center w-full space-y-4">
+                                        <div class="border-b border-white/20 pb-4">
+                                            <span class="text-3xl font-black block">[${item.pinyin}]</span>
+                                            <span class="bg-white/20 px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">${item.type}</span>
+                                        </div>
+                                        <div class="space-y-2">
+                                            <p class="text-2xl font-semibold">${item.uz}</p>
+                                            <p class="text-sm opacity-80">${item.en} | ${item.ru}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8">
+                            <button onclick="prevVocab()" class="p-4 bg-white rounded-full shadow-md border active:scale-90"><i data-lucide="chevron-left"></i></button>
+                            <span class="font-black">${vocabIdx + 1} / ${lessonData.vocabulary.length}</span>
+                            <button onclick="nextVocab()" class="p-4 bg-white rounded-full shadow-md border active:scale-90"><i data-lucide="chevron-right"></i></button>
+                        </div>
+                    </div>
+                `;
+            } else if (currentTab === 'vtest') {
+                if (vTestIdx < lessonData.vocabulary.length) {
+                    const item = lessonData.vocabulary[vTestIdx];
+                    container.innerHTML = `
+                        <div class="flex flex-col items-center max-w-sm mx-auto">
+                            <div class="bg-white rounded-3xl shadow-xl border-2 border-emerald-50 p-12 flex flex-col items-center min-h-[350px] justify-center relative w-full mb-8">
+                                <div class="text-7xl font-bold text-gray-800 mb-6">${item.word}</div>
+                                <button onclick="speak('${item.word}')" class="p-2 bg-emerald-50 text-emerald-600 rounded-full mb-4"><i data-lucide="volume-2"></i></button>
+                                ${showVTestAnswer ? `
+                                    <div class="text-center animate-in slide-in-from-top">
+                                        <p class="text-xl text-emerald-500 font-black mb-1">[${item.pinyin}]</p>
+                                        <p class="text-2xl font-bold text-gray-700">${item.uz}</p>
+                                    </div>
+                                ` : `
+                                    <button onclick="showVAnswer()" class="mt-4 px-8 py-3 bg-emerald-600 text-white rounded-full font-bold shadow-lg">Javobni ko'rish</button>
+                                `}
+                            </div>
+                            ${showVTestAnswer ? `
+                                <div class="grid grid-cols-2 gap-4 w-full">
+                                    <button onclick="handleVDecision(false)" class="p-4 bg-white border-2 border-rose-100 text-rose-500 rounded-2xl font-bold flex flex-col items-center"><i data-lucide="x-circle"></i>Bilmadim</button>
+                                    <button onclick="handleVDecision(true)" class="p-4 bg-white border-2 border-emerald-100 text-emerald-600 rounded-2xl font-bold flex flex-col items-center"><i data-lucide="check-circle"></i>Bildim</button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `<div class="text-center bg-white p-10 rounded-3xl shadow-xl"><h2 class="text-2xl font-bold mb-4">Tayyor!</h2><p class="text-5xl font-black text-emerald-600 mb-6">${vTestScore} ta bildingiz</p><button onclick="resetVTest()" class="bg-emerald-600 text-white px-8 py-3 rounded-xl font-bold">Qayta boshlash</button></div>`;
+                }
+            } else if (currentTab === 'dialogue') {
+                container.innerHTML = `
+                    <div class="space-y-8 pb-12">
+                        ${lessonData.dialogues.map(d => `
+                            <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6">
+                                <h3 class="text-xl font-bold text-emerald-700 mb-6 pb-2 border-b flex items-center gap-2"><i data-lucide="message-circle" class="text-emerald-400 w-5 h-5"></i> ${d.title}</h3>
+                                <div class="space-y-6">
+                                    ${d.lines.map(l => `
+                                        <div class="flex flex-col ${l.role === 'B' ? 'items-end' : 'items-start'}">
+                                            <div class="max-w-[90%] p-5 rounded-2xl shadow-sm ${l.role === 'B' ? 'bg-emerald-600 text-white rounded-tr-none' : 'bg-slate-50 text-slate-800 border border-emerald-50 rounded-tl-none'}">
+                                                <div class="flex items-center gap-2 mb-1">
+                                                    <p class="text-2xl font-bold">${l.zh}</p>
+                                                    <button onclick="speak('${l.zh}')" class="opacity-60 hover:opacity-100"><i data-lucide="volume-2" class="w-5 h-5"></i></button>
+                                                </div>
+                                                <p class="text-xs opacity-70 italic mb-3 font-mono">${l.py}</p>
+                                                <div class="space-y-1 pt-2 border-t border-current/10">
+                                                    <p class="text-sm font-medium"><span class="opacity-50 text-[10px]">UZ:</span> ${l.uz}</p>
+                                                    <p class="text-xs opacity-80"><span class="opacity-50 text-[10px]">EN:</span> ${l.en}</p>
+                                                    <p class="text-xs opacity-80"><span class="opacity-50 text-[10px]">RU:</span> ${l.ru}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentTab === 'grammar') {
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        ${lessonData.grammar.map((g, i) => `
+                            <div class="bg-white rounded-2xl shadow-sm border-l-8 border-emerald-500 p-6">
+                                <h3 class="text-xl font-bold text-emerald-800 mb-3">${i + 1}. ${g.title}</h3>
+                                <div class="space-y-2 mb-4">
+                                    <p class="text-sm italic text-gray-700 font-medium">UZ: ${g.descUz}</p>
+                                    <p class="text-sm italic text-slate-500">RU: ${g.descRu}</p>
+                                </div>
+                                <div class="bg-emerald-50/50 p-4 rounded-xl space-y-4">
+                                    ${g.examples.map(ex => `
+                                        <div class="border-b last:border-0 pb-3 last:pb-0">
+                                            <div class="flex items-center gap-2 mb-1">
+                                                <p class="text-lg font-bold text-emerald-900">${ex.zh}</p>
+                                                <button onclick="speak('${ex.zh}')" class="text-emerald-400"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                                            </div>
+                                            <p class="text-xs text-emerald-600">UZ: ${ex.uz}</p>
+                                            <p class="text-xs text-slate-400">RU: ${ex.ru}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentTab === 'quiz') {
+                if (quizIdx < lessonData.quizQuestions.length) {
+                    const q = lessonData.quizQuestions[quizIdx];
+                    container.innerHTML = `
+                        <div class="bg-white rounded-2xl shadow-xl border p-8 max-w-xl mx-auto min-h-[450px] flex flex-col">
+                            <span class="text-[10px] font-black text-emerald-600 bg-emerald-100 px-3 py-1 rounded-full mb-6 w-fit uppercase">Savol ${quizIdx + 1} / 5</span>
+                            <h3 class="text-lg font-bold text-gray-800 mb-8 leading-tight">${q.q}</h3>
+                            <div class="grid gap-3 flex-1">
+                                ${q.options.map((opt, i) => {
+                                    let cls = "text-left p-4 rounded-xl border-2 font-bold relative transition-all ";
+                                    if (quizFeedback) {
+                                        if (i === q.correct) cls += "border-emerald-500 bg-emerald-50 text-emerald-700 ";
+                                        else if (i === quizFeedback.selectedIdx) cls += "border-rose-500 bg-rose-50 text-rose-700 ";
+                                        else cls += "border-slate-100 text-slate-300 ";
+                                    } else {
+                                        cls += "border-slate-100 text-slate-700 hover:border-emerald-500 ";
+                                    }
+                                    return `<button onclick="handleQuizAnswer(${i})" ${quizFeedback ? 'disabled' : ''} class="${cls}">${opt}</button>`;
+                                }).join('')}
+                            </div>
+                            ${quizFeedback ? `
+                                <div class="mt-8">
+                                    <div class="p-3 bg-emerald-100 text-emerald-800 rounded-lg mb-4 text-xs font-medium flex items-start gap-2">
+                                        <i data-lucide="lightbulb" class="w-4 h-4 shrink-0"></i> ${q.hint}
+                                    </div>
+                                    <button onclick="nextQuiz()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl">Keyingisi</button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `<div class="text-center bg-white p-10 rounded-3xl shadow-xl"><h2 class="text-2xl font-bold mb-4">Natija</h2><div class="text-6xl font-black text-emerald-600">${quizScore} / 5</div><button onclick="resetQuiz()" class="mt-8 bg-emerald-600 text-white px-8 py-3 rounded-xl">Qaytadan</button></div>`;
+                }
+            }
+
+            lucide.createIcons();
+        }
+
+        // --- Event Handlers ---
+        function toggleFlip() { isFlipped = !isFlipped; render(); }
+        function nextVocab() { isFlipped = false; vocabIdx = (vocabIdx + 1) % lessonData.vocabulary.length; render(); }
+        function prevVocab() { isFlipped = false; vocabIdx = (vocabIdx - 1 + lessonData.vocabulary.length) % lessonData.vocabulary.length; render(); }
+
+        function showVAnswer() { showVTestAnswer = true; render(); }
+        function handleVDecision(known) {
+            if (known) vTestScore++;
+            vTestIdx++;
+            showVTestAnswer = false;
+            render();
+        }
+        function resetVTest() { vTestIdx = 0; vTestScore = 0; showVTestAnswer = false; render(); }
+
+        function handleQuizAnswer(i) {
+            if (i === lessonData.quizQuestions[quizIdx].correct) quizScore++;
+            quizFeedback = { selectedIdx: i };
+            render();
+        }
+        function nextQuiz() { quizIdx++; quizFeedback = null; render(); }
+        function resetQuiz() { quizIdx = 0; quizScore = 0; quizFeedback = null; render(); }
+
+        // Initial Load
+        window.onload = render;
+    </script>
+</body>
+</html>
