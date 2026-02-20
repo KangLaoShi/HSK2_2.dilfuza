@@ -111,6 +111,26 @@
                         { role: "A", zh: "什么时候能出院？", py: "Shénme shíhou néng chū yuàn?", uz: "Kasalxonadan qachon chiqasiz?", en: "When can you be discharged from the hospital?", ru: "Когда тебя выпишут из больницы?" },
                         { role: "B", zh: "医生说下个星期。", py: "Yīshēng shuō xià ge xīngqī.", uz: "Shifokor aytishicha, keyingi haftada.", en: "The doctor said next week.", ru: "Врач сказал, на следующей неделе." }
                     ]
+                },
+                {
+                    title: "3. 在操场 (Sport maydonchasida)",
+                    lines: [
+                        { role: "A", zh: "大卫今年多大？", py: "Dàwèi jīnnián duō dà?", uz: "Dovud bu yil necha yoshda?", en: "How old is David this year?", ru: "Сколько лет Дэвиду в этом году?" },
+                        { role: "B", zh: "二十多岁。", py: "Èrshí duō suì.", uz: "Yigirmadan oshgan.", en: "In his twenties.", ru: "Больше двадцати лет." },
+                        { role: "A", zh: "他多高？", py: "Tā duō gāo?", uz: "Uning bo'yi qancha?", en: "How tall is he?", ru: "Какой у него рост?" },
+                        { role: "B", zh: "一米八几。", py: "Yī mǐ bā jǐ.", uz: "Bir metr-u saksondan balandroq.", en: "Over 1.8 meters.", ru: "Метр восемьдесят с небольшим." },
+                        { role: "A", zh: "你怎么知道这么多啊？", py: "Nǐ zěnme zhīdào zhème duō a?", uz: "Sen bularni qayerdan bilasan?", en: "How do you know so much?", ru: "Откуда ты так много знаешь?" },
+                        { role: "B", zh: "他是我同学。", py: "Tā shì wǒ tóngxué.", uz: "U mening kursdoshim.", en: "He is my classmate.", ru: "Он мой одноклассник." }
+                    ]
+                },
+                {
+                    title: "4. 在房间 (Xonada)",
+                    lines: [
+                        { role: "A", zh: "张老师星期六也不休息啊？", py: "Zhāng lǎoshī xīngqī liù yě bù xiūxi a?", uz: "Ustoz Jang shanba kuni ham dam olmaydimi?", en: "Does Teacher Zhang not rest on Saturdays either?", ru: "Учитель Чжан не отдыхает и по субботам?" },
+                        { role: "B", zh: "是啊，他这几天很忙，没有时间休息。", py: "Shì a, tā zhè jǐ tiān hěn máng, méiyǒu shíjiān xiūxi.", uz: "Ha, shu kunlarda u juda band, dam olishga vaqti yo'q.", en: "Yes, he's been very busy these days and has no time to rest.", ru: "Да, он очень занят в эти дни, у него нет времени на отдых." },
+                        { role: "A", zh: "那会很累吧？", py: "Nà huì hěn lèi ba?", uz: "Unda u juda charchasa kerak-a?", en: "That must be very tiring, right?", ru: "Наверное, это очень утомительно?" },
+                        { role: "B", zh: "他每天回来都很累。", py: "Tā měi tiān huílai dōu hěn lèi.", uz: "U har kuni uyga juda charchab qaytyapti.", en: "He is very tired every day when he comes back.", ru: "Он каждый день возвращается очень уставшим." }
+                    ]
                 }
             ],
             grammar: [
@@ -120,7 +140,28 @@
                     descRu: "Используется для подтверждения предположения, в котором говорящий почти уверен.",
                     examples: [
                         { zh: "你很少生病，是不是喜欢运动？", uz: "Kasal bo'lmayapsan, sportni yaxshi ko'rasan, shundaymi?", ru: "Ты редко болеешь, наверное, любишь спорт?" },
-                        { zh: "是不是明天爸爸休息？", uz: "Ertaga dadam dam oladilarmi?", ru: "Папа ведь завтра отдыхает, верно?" }
+                        { zh: "是不是明天爸爸休息？", uz: "Ertaga dadam dam oladilarmi?", ru: "Папа ведь завтра отдыхает, верно?" },
+                        { zh: "我们星期一去北京，是不是？", uz: "Dushanba kuni Pekinga boramiz, shundaymi?", ru: "Мы едем в Пекин в понедельник, не так ли?" }
+                    ]
+                },
+                {
+                    title: "每 (Har / Каждый)",
+                    descUz: "Guruhning har bir a'zosini ko'rsatadi. Odatda orqasidan miqdor so'zi keladi.",
+                    descRu: "Указывает на каждый отдельный элемент или группу в составе целого.",
+                    examples: [
+                        { zh: "我每天六点起床。", uz: "Men har kuni soat 6 da turaman.", ru: "Я каждый день встаю в шесть часов." },
+                        { zh: "你每个星期六都工作吗？", uz: "Har shanba kuni ishlaysanmi?", ru: "Ты работаешь каждую субботу?" },
+                        { zh: "山姆每年都去中国旅游。", uz: "Sem har yili Xitoyga sayohat qiladi.", ru: "Сэм каждый год ездит в Китай в путешествие." }
+                    ]
+                },
+                {
+                    title: "多 + 形容词 (Darajani so'rash / Вопрос о степени)",
+                    descUz: "Darajani (yosh, bo'y va h.k.) aniqlashda ishlatiladi. Javob berganda son bilan javob berish lozim.",
+                    descRu: "Используется перед прилагательными для расспроса о степени (возраст, рост и т.д.).",
+                    examples: [
+                        { zh: "你多大？—— 我16岁。", uz: "Necha yoshdasan? —— 16 yoshdaman.", ru: "Сколько тебе лет? —— Мне 16 лет." },
+                        { zh: "他多高？ —— 一米八几。", uz: "Uning bo'yi qancha? —— 1.80 m dan balandroq.", ru: "Какой у него рост? —— Метр восемьдесят с лишним." },
+                        { zh: "王医生的儿子多高？ —— 他儿子一米七。", uz: "Doktor Vangning o'g'li qancha bo'yi? —— O'g'lining bo'yi 1.70 metr.", ru: "Какого роста сын доктора Вана? —— Рост его сына метр семьдесят." }
                     ]
                 }
             ],
@@ -129,7 +170,12 @@
                 { q: "\"Men har kuni soat 6 da o'rnimdan turaman\" gapining xitoycha tarjimasi qaysi?", options: ["我每天六点起床。", "我每天六点睡觉。", "我每天六点跑步。", "我每天六点去学校。"], correct: 0, hint: "\"O'rnidan turish\" xitoy tilida \"qǐ chuáng\" deb aytiladi." },
                 { q: "Jumlani to'ldiring: 你很少生病，_____ 喜欢运动？", options: ["为什么", "是不是", "什么", "几点"], correct: 1, hint: "Taxminni tasdiqlash uchun \"...shundaymi?\" ma'nosidagi strukturani ishlating." },
                 { q: "\"Dovudning bo'yi qancha?\" savoli xitoy tilida qanday bo'ladi?", options: ["大卫今年多大？", "大卫今年多高？", "大卫什么时候出院？", "大卫多高了？"], correct: 1, hint: "Bo'y balandligini so'rash uchun \"duō gāo\" (qanchalik baland) ishlatiladi." },
-                { q: "Jumlani to'ldiring: 我 _____ 早上都要出去跑步。", options: ["多", "忙", "每天", "很少"], correct: 2, hint: "\"Har kuni\" ma'nosini beruvchi so'zni tanlang." }
+                { q: "Jumlani to'ldiring: 我 _____ 早上都要出去跑步。", options: ["多", "忙", "每天", "很少"], correct: 2, hint: "\"Har kuni\" ma'nosini beruvchi so'zni tanlang." },
+                { q: "\"出院\" (chū yuàn) so'zi nima degani?", options: ["Kasalxonaga yotish", "Kasalxonadan chiqish", "Dorixonaga borish", "Uyga borish"], correct: 1, hint: "\"Chū\" - chiqish, \"yuàn\" - palata/kasalxona." },
+                { q: "\"Dam olmoq\" xitoy tilida qanday aytiladi?", options: ["休息", "忙", "时间", "跑步"], correct: 0, hint: "Bu so'z \"xiūxi\" deb talaffuz qilinadi." },
+                { q: "A: 你多大？ B: _______。", options: ["一米八", "二十多岁", "很好", "下个星期"], correct: 1, hint: "\"Duō dà\" savoli yoshni so'rash uchun ishlatiladi." },
+                { q: "\"Vaqt\" so'zining xitoycha tarjimasini toping:", options: ["休息", "药", "时间", "身体"], correct: 2, hint: "Ushbu so'z \"shíjiān\" deb o'qiladi." },
+                { q: "\"Baland\" (bo'yga nisbatan) so'zi xitoycha nima?", options: ["米", "高", "忙", "多"], correct: 1, hint: "Bu sifat \"gāo\" deb ataladi." }
             ]
         };
 
@@ -191,7 +237,7 @@
                                             <span class="bg-white/20 px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">${item.type}</span>
                                         </div>
                                         <div class="space-y-2">
-                                            <p class="text-2xl font-semibold">${item.uz}</p>
+                                            <p class="text-2xl font-semibold leading-tight">${item.uz}</p>
                                             <p class="text-sm opacity-80">${item.en} | ${item.ru}</p>
                                         </div>
                                     </div>
@@ -211,7 +257,7 @@
                     container.innerHTML = `
                         <div class="flex flex-col items-center max-w-sm mx-auto">
                             <div class="bg-white rounded-3xl shadow-xl border-2 border-emerald-50 p-12 flex flex-col items-center min-h-[350px] justify-center relative w-full mb-8">
-                                <div class="text-7xl font-bold text-gray-800 mb-6">${item.word}</div>
+                                <div class="text-7xl font-bold text-gray-800 mb-6 select-none tracking-tighter">${item.word}</div>
                                 <button onclick="speak('${item.word}')" class="p-2 bg-emerald-50 text-emerald-600 rounded-full mb-4"><i data-lucide="volume-2"></i></button>
                                 ${showVTestAnswer ? `
                                     <div class="text-center animate-in slide-in-from-top">
@@ -236,6 +282,10 @@
             } else if (currentTab === 'dialogue') {
                 container.innerHTML = `
                     <div class="space-y-8 pb-12">
+                        <div class="bg-emerald-100 text-emerald-800 p-4 rounded-xl flex items-center gap-2 shadow-sm">
+                            <i data-lucide="globe" class="w-5 h-5"></i>
+                            <span class="text-sm font-medium">Barcha dialoglar o'zbek, ingliz va rus tillariga tarjima qilingan.</span>
+                        </div>
                         ${lessonData.dialogues.map(d => `
                             <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6">
                                 <h3 class="text-xl font-bold text-emerald-700 mb-6 pb-2 border-b flex items-center gap-2"><i data-lucide="message-circle" class="text-emerald-400 w-5 h-5"></i> ${d.title}</h3>
@@ -244,11 +294,11 @@
                                         <div class="flex flex-col ${l.role === 'B' ? 'items-end' : 'items-start'}">
                                             <div class="max-w-[90%] p-5 rounded-2xl shadow-sm ${l.role === 'B' ? 'bg-emerald-600 text-white rounded-tr-none' : 'bg-slate-50 text-slate-800 border border-emerald-50 rounded-tl-none'}">
                                                 <div class="flex items-center gap-2 mb-1">
-                                                    <p class="text-2xl font-bold">${l.zh}</p>
+                                                    <p class="text-2xl font-bold tracking-wide leading-tight">${l.zh}</p>
                                                     <button onclick="speak('${l.zh}')" class="opacity-60 hover:opacity-100"><i data-lucide="volume-2" class="w-5 h-5"></i></button>
                                                 </div>
                                                 <p class="text-xs opacity-70 italic mb-3 font-mono">${l.py}</p>
-                                                <div class="space-y-1 pt-2 border-t border-current/10">
+                                                <div class="space-y-1.5 pt-2 border-t border-current/10">
                                                     <p class="text-sm font-medium"><span class="opacity-50 text-[10px]">UZ:</span> ${l.uz}</p>
                                                     <p class="text-xs opacity-80"><span class="opacity-50 text-[10px]">EN:</span> ${l.en}</p>
                                                     <p class="text-xs opacity-80"><span class="opacity-50 text-[10px]">RU:</span> ${l.ru}</p>
@@ -263,23 +313,39 @@
                 `;
             } else if (currentTab === 'grammar') {
                 container.innerHTML = `
-                    <div class="space-y-6">
+                    <div class="space-y-6 pb-12">
+                        <div class="bg-emerald-100 text-emerald-800 p-4 rounded-xl flex items-center gap-2 shadow-sm mb-4">
+                            <i data-lucide="globe" class="w-5 h-5"></i>
+                            <span class="text-sm font-medium">Grammatika tushuntirishlari o'zbek va rus tillarida berilgan.</span>
+                        </div>
                         ${lessonData.grammar.map((g, i) => `
                             <div class="bg-white rounded-2xl shadow-sm border-l-8 border-emerald-500 p-6">
-                                <h3 class="text-xl font-bold text-emerald-800 mb-3">${i + 1}. ${g.title}</h3>
-                                <div class="space-y-2 mb-4">
-                                    <p class="text-sm italic text-gray-700 font-medium">UZ: ${g.descUz}</p>
-                                    <p class="text-sm italic text-slate-500">RU: ${g.descRu}</p>
+                                <h3 class="text-xl font-bold text-emerald-800 mb-4">${i + 1}. ${g.title}</h3>
+                                <div class="space-y-3 mb-6 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                    <div class="flex gap-2">
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 bg-emerald-100 text-emerald-600 rounded h-fit mt-1">UZ</span>
+                                        <p class="text-sm italic text-gray-700 leading-relaxed font-medium">${g.descUz}</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 bg-slate-200 text-slate-500 rounded h-fit mt-1">RU</span>
+                                        <p class="text-sm italic text-slate-500 leading-relaxed">${g.descRu}</p>
+                                    </div>
                                 </div>
-                                <div class="bg-emerald-50/50 p-4 rounded-xl space-y-4">
+                                <div class="bg-emerald-50/50 p-5 rounded-xl space-y-5 border border-emerald-100/50">
                                     ${g.examples.map(ex => `
-                                        <div class="border-b last:border-0 pb-3 last:pb-0">
-                                            <div class="flex items-center gap-2 mb-1">
-                                                <p class="text-lg font-bold text-emerald-900">${ex.zh}</p>
-                                                <button onclick="speak('${ex.zh}')" class="text-emerald-400"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                                        <div class="border-b last:border-0 pb-4 last:pb-0 border-emerald-200/30">
+                                            <div class="flex items-center gap-2 mb-2">
+                                                <p class="text-xl font-bold text-emerald-900 tracking-wide">${ex.zh}</p>
+                                                <button onclick="speak('${ex.zh}')" class="text-emerald-400 hover:text-emerald-600"><i data-lucide="volume-2" class="w-5 h-5"></i></button>
                                             </div>
-                                            <p class="text-xs text-emerald-600">UZ: ${ex.uz}</p>
-                                            <p class="text-xs text-slate-400">RU: ${ex.ru}</p>
+                                            <div class="space-y-1">
+                                                <p class="text-sm text-emerald-700 font-medium flex gap-2">
+                                                    <span class="opacity-50 text-[9px] mt-1 shrink-0 uppercase">UZ:</span> ${ex.uz}
+                                                </p>
+                                                <p class="text-sm text-slate-500 flex gap-2">
+                                                    <span class="opacity-50 text-[9px] mt-1 shrink-0 uppercase">RU:</span> ${ex.ru}
+                                                </p>
+                                            </div>
                                         </div>
                                     `).join('')}
                                 </div>
@@ -292,7 +358,12 @@
                     const q = lessonData.quizQuestions[quizIdx];
                     container.innerHTML = `
                         <div class="bg-white rounded-2xl shadow-xl border p-8 max-w-xl mx-auto min-h-[450px] flex flex-col">
-                            <span class="text-[10px] font-black text-emerald-600 bg-emerald-100 px-3 py-1 rounded-full mb-6 w-fit uppercase">Savol ${quizIdx + 1} / 5</span>
+                            <div class="flex justify-between items-center mb-6">
+                                <span class="text-[10px] font-black text-emerald-600 bg-emerald-100 px-3 py-1 rounded-full uppercase">Savol ${quizIdx + 1} / ${lessonData.quizQuestions.length}</span>
+                                <div class="h-1.5 w-24 bg-emerald-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-600 transition-all duration-300" style="width: ${((quizIdx + 1) / lessonData.quizQuestions.length) * 100}%"></div>
+                                </div>
+                            </div>
                             <h3 class="text-lg font-bold text-gray-800 mb-8 leading-tight">${q.q}</h3>
                             <div class="grid gap-3 flex-1">
                                 ${q.options.map((opt, i) => {
@@ -302,23 +373,43 @@
                                         else if (i === quizFeedback.selectedIdx) cls += "border-rose-500 bg-rose-50 text-rose-700 ";
                                         else cls += "border-slate-100 text-slate-300 ";
                                     } else {
-                                        cls += "border-slate-100 text-slate-700 hover:border-emerald-500 ";
+                                        cls += "border-slate-100 text-slate-700 hover:border-emerald-500 hover:bg-emerald-50 ";
                                     }
-                                    return `<button onclick="handleQuizAnswer(${i})" ${quizFeedback ? 'disabled' : ''} class="${cls}">${opt}</button>`;
+                                    return `
+                                        <button onclick="handleQuizAnswer(${i})" ${quizFeedback ? 'disabled' : ''} class="${cls}">
+                                            <span class="inline-block w-6 text-emerald-300 mr-1">${String.fromCharCode(65 + i)}.</span>
+                                            ${opt}
+                                            ${quizFeedback && i === q.correct ? '<i data-lucide="check" class="absolute right-4 top-1/2 -translate-y-1/2 text-emerald-500"></i>' : ''}
+                                            ${quizFeedback && i === quizFeedback.selectedIdx && i !== q.correct ? '<i data-lucide="x-circle" class="absolute right-4 top-1/2 -translate-y-1/2 text-rose-500"></i>' : ''}
+                                        </button>
+                                    `;
                                 }).join('')}
                             </div>
                             ${quizFeedback ? `
-                                <div class="mt-8">
+                                <div class="mt-8 animate-in slide-in-from-bottom">
                                     <div class="p-3 bg-emerald-100 text-emerald-800 rounded-lg mb-4 text-xs font-medium flex items-start gap-2">
-                                        <i data-lucide="lightbulb" class="w-4 h-4 shrink-0"></i> ${q.hint}
+                                        <i data-lucide="lightbulb" class="w-4 h-4 shrink-0 text-emerald-600"></i>
+                                        <span><b>Maslahat:</b> ${q.hint}</span>
                                     </div>
-                                    <button onclick="nextQuiz()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl">Keyingisi</button>
+                                    <button onclick="nextQuiz()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-emerald-700 flex items-center justify-center gap-2">
+                                        Keyingisi <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                    </button>
                                 </div>
                             ` : ''}
                         </div>
                     `;
                 } else {
-                    container.innerHTML = `<div class="text-center bg-white p-10 rounded-3xl shadow-xl"><h2 class="text-2xl font-bold mb-4">Natija</h2><div class="text-6xl font-black text-emerald-600">${quizScore} / 5</div><button onclick="resetQuiz()" class="mt-8 bg-emerald-600 text-white px-8 py-3 rounded-xl">Qaytadan</button></div>`;
+                    container.innerHTML = `
+                        <div class="text-center bg-white p-10 rounded-3xl shadow-xl animate-in zoom-in">
+                            <i data-lucide="award" class="w-16 h-16 text-yellow-500 mx-auto mb-4"></i>
+                            <h2 class="text-2xl font-bold mb-4">Imtihon yakunlandi!</h2>
+                            <p class="text-gray-500 mb-2">Sizning natijangiz:</p>
+                            <div class="text-6xl font-black text-emerald-600 mb-8 tracking-tighter">${quizScore} / ${lessonData.quizQuestions.length}</div>
+                            <button onclick="resetQuiz()" class="w-full bg-emerald-600 text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:bg-emerald-700 flex items-center justify-center gap-2">
+                                <i data-lucide="rotate-ccw" class="w-5 h-5"></i> Qaytadan boshlash
+                            </button>
+                        </div>
+                    `;
                 }
             }
 
